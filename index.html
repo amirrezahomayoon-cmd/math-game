@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ماجراجویی ریاضی تیزهوشان هفتم</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- صفحه ورود -->
+  <div id="screen-login" class="screen active">
+    <h1>ماجراجویی ریاضی</h1>
+    <p class="subtitle">چالش ۱۵ سوالی پایه هفتم و هوش تیزهوشان</p>
+
+    <div class="input-group">
+      <label for="player-name">اسم خودت رو بنویس:</label>
+      <input type="text" id="player-name" placeholder="مثال: علی، آرشام، متفکر..." maxlength="20">
+    </div>
+
+    <div class="input-group">
+      <label>آواتار خودت رو انتخاب کن:</label>
+      <div class="avatar-selection" id="avatar-container">
+        <button type="button" class="avatar-btn selected" data-avatar="🥷">🥷</button>
+        <button type="button" class="avatar-btn" data-avatar="🧙‍♂️">🧙‍♂️</button>
+        <button type="button" class="avatar-btn" data-avatar="🤖">🤖</button>
+        <button type="button" class="avatar-btn" data-avatar="🦊">🦊</button>
+        <button type="button" class="avatar-btn" data-avatar="⚡">⚡</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-main" id="start-btn">شروع ماجراجویی ⚔️</button>
+  </div>
+
+  <!-- صفحه سوالات -->
+  <div id="screen-quiz" class="screen">
+    <div class="game-header">
+      <div>
+        <span class="stat-title">پیشرفت</span>
+        <span class="stat-val" id="hud-progress">۱ / ۱۵</span>
+      </div>
+      <div>
+        <span class="stat-title">درست / غلط</span>
+        <span class="stat-val">
+          <span id="hud-correct" style="color:#10b981">۰</span> / 
+          <span id="hud-wrong" style="color:#ef4444">۰</span>
+        </span>
+      </div>
+      <div>
+        <span class="stat-title">زنجیره 🔥</span>
+        <span class="stat-val" id="hud-streak" style="color:#f59e0b">۰</span>
+      </div>
+      <div>
+        <span class="stat-title">امتیاز</span>
+        <span class="stat-val" id="hud-score" style="color:#818cf8">۰</span>
+      </div>
+    </div>
+
+    <span id="q-badge" class="badge badge-medium">متوسط • ۱۰ امتیاز</span>
+    <div class="question-box" id="q-text">درحال بارگذاری...</div>
+    <div class="options-grid" id="options-container"></div>
+    <div id="reaction-box" class="reaction-box"></div>
+
+    <div id="solution-box" class="solution-box">
+      <strong style="color:#f59e0b; display:block; margin-bottom:5px;">💡 راه‌حل و فرمول:</strong>
+      <div id="solution-text"></div>
+    </div>
+
+    <button type="button" id="next-btn" class="btn-main" disabled>سوال بعدی 🔒</button>
+  </div>
+
+  <!-- صفحه نتیجه -->
+  <div id="screen-result" class="screen">
+    <div class="report-card">
+      <div style="font-size:3rem; margin-bottom:8px;" id="res-trophy">🏆</div>
+      <h2 id="res-greeting">آفرین! مرحله تمام شد</h2>
+      <div style="font-size:2.2rem; font-weight:bold; color:#f59e0b; margin-bottom:4px;" id="res-score">۰</div>
+      <div style="color:#a5b4fc; font-weight:bold; margin-bottom:16px;" id="res-rank">رتبه شما</div>
+
+      <div class="report-grid">
+        <div class="report-item">
+          <span class="stat-title">پاسخ‌های صحیح</span>
+          <b style="color:#10b981; font-size:1.2rem;" id="res-correct">۰</b>
+        </div>
+        <div class="report-item">
+          <span class="stat-title">پاسخ‌های اشتباه</span>
+          <b style="color:#ef4444; font-size:1.2rem;" id="res-wrong">۰</b>
+        </div>
+        <div class="report-item">
+          <span class="stat-title">دقت پاسخ‌گویی</span>
+          <b style="font-size:1.2rem;" id="res-accuracy">۰٪</b>
+        </div>
+        <div class="report-item">
+          <span class="stat-title">بالاترین رکورد زنجیره</span>
+          <b style="color:#f59e0b; font-size:1.2rem;" id="res-max-streak">۰</b>
+        </div>
+      </div>
+
+      <button type="button" class="btn-main" id="restart-btn">یک دور دیگه بازی کنیم؟ 🔄</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
